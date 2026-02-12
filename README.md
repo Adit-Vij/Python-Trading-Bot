@@ -125,7 +125,7 @@ Includes API requests, responses, and errors.
 
 ## Error Handling
 
-Common errors mapped to friendly messages:
+Common errors mapped to friendly messages, example:
 
 -   ```-4164 Minimum notional```
 -   ```-1111 Precision error```
