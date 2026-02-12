@@ -12,7 +12,6 @@ from bot.validators import (
 )
 from bot.logging_config import setup_logger
 
-
 def main():
 
     setup_logger()
@@ -73,9 +72,8 @@ def main():
         print("\nOrder placed successfully.")
 
     except Exception as e:
-        logging.exception("Execution failed")
+        logging.error(f"Execution failed: {e}")
         print(f"\nERROR: {e}")
-
 
 if __name__ == "__main__":
     main()
