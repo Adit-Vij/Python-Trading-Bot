@@ -30,7 +30,7 @@ class OrderManager:
             params["price"] = price
             params["timeInForce"] = "GTC"
 
-        elif order_type == "STOP_LIMIT":
+        elif order_type == "STOP":
 
             params["price"] = price
             params["stopPrice"] = stop_price

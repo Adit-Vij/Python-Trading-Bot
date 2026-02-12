@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--type", required=True, help="MARKET or LIMIT")
     parser.add_argument("--qty", type=float, required=True, help="Order quantity")
     parser.add_argument("--price", type=float, help="Limit price")
-    parser.add_argument("--stop", type=float, help="Stop price (for STOP_LIMIT)")
+    parser.add_argument("--stop", type=float, help="Stop price (for STOP)")
 
     args = parser.parse_args()
 

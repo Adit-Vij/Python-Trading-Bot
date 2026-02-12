@@ -15,8 +15,8 @@ def validate_side(side):
 
 def validate_order_type(order_type):
 
-    if order_type not in ("MARKET", "LIMIT", "STOP_LIMIT"):
-        raise ValueError("Order type must be MARKET, LIMIT, or STOP_LIMIT")
+    if order_type not in ("MARKET", "LIMIT", "STOP"):
+        raise ValueError("Order type must be MARKET, LIMIT, or STOP")
 
 
 def validate_quantity(quantity):
