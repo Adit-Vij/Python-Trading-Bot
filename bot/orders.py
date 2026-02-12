@@ -9,13 +9,14 @@ class OrderManager:
         self.client = client
 
     def create_order(
-        self,
-        symbol,
-        side,
-        order_type,
-        quantity,
-        price=None
-    ):
+    self,
+    symbol,
+    side,
+    order_type,
+    quantity,
+    price=None,
+    stop_price=None
+):
 
         params = {
             "symbol": symbol,
@@ -27,6 +28,12 @@ class OrderManager:
         if order_type == "LIMIT":
 
             params["price"] = price
+            params["timeInForce"] = "GTC"
+
+        elif order_type == "STOP_LIMIT":
+
+            params["price"] = price
+            params["stopPrice"] = stop_price
             params["timeInForce"] = "GTC"
 
         logger.info("Creating order")

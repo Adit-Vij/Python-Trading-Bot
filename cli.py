@@ -25,7 +25,8 @@ def main():
     parser.add_argument("--side", required=True, help="BUY or SELL")
     parser.add_argument("--type", required=True, help="MARKET or LIMIT")
     parser.add_argument("--qty", type=float, required=True, help="Order quantity")
-    parser.add_argument("--price", type=float, help="Price (required for LIMIT)")
+    parser.add_argument("--price", type=float, help="Limit price")
+    parser.add_argument("--stop", type=float, help="Stop price (for STOP_LIMIT)")
 
     args = parser.parse_args()
 
@@ -40,7 +41,8 @@ def main():
         validate_side(side)
         validate_order_type(order_type)
         validate_quantity(args.qty)
-        validate_price(args.price, order_type)
+        validate_price(args.price, order_type, args.stop)
+
 
         # Initialize client + manager
         client = BinanceClient()
@@ -58,7 +60,8 @@ def main():
             side=side,
             order_type=order_type,
             quantity=args.qty,
-            price=args.price
+            price=args.price,
+            stop_price=args.stop
         )
 
         print("\n=== Order Response ===")
